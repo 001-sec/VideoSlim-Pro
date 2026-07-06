@@ -1,68 +1,348 @@
-# VideoSlim 🎬✨
+# 🎬 VideoSlim
 
-VideoSlim is a powerful, lightning-fast, and beautiful desktop application for bulk video compression, watermark application, silent scene cutting, and GIF creation. Powered by a robust Rust backend (Tauri + FFmpeg) and a gorgeous React frontend, VideoSlim ensures that all your video processing needs are met perfectly without ever leaving your desktop.
+<div align="center">
 
-## ✨ Features
+<img src="https://i.ibb.co/ympMBN4j/banner-1.png" width="100%" alt="VideoSlim Banner"/>
 
-- **⚡ Blazing Fast Compression:** Leverage FFmpeg in a native Rust backend for maximum encoding speed.
-- **🛠️ Pipeline Studio:** Chain operations! Automatically slice silences, watermark your video, and compress it—all in a single click without leaving messy intermediate files behind.
-- **✂️ Silent Cutter:** Automatically detect and remove silent parts from your videos, perfect for editing lectures, gaming clips, or podcasts.
-- **🖼️ Watermark Engine:** Batch apply text or image watermarks to protect your content. Choose the exact position and size.
-- **🔇 Audio Remover:** Strip audio tracks from videos in bulk instantly.
-- **🎞️ GIF Creator:** Convert small video snippets into high-quality GIFs in seconds.
-- **🎛️ Advanced Control:** Fine-tune the framerate, resolution, codec (H.264, H.265, AV1), and hardware encoding (GPU support) to get the perfect result.
-- **🌙 Gorgeous UI:** A stunning, dark-mode native interface that makes video processing an absolute joy.
+<br>
 
-## 🚀 Getting Started
+### **Modern Video Processing Toolkit**
 
-### Prerequisites
+**Compress • Watermark • Cut Silence • Convert • Automate**
 
-To run or build VideoSlim from source, you will need:
-1. [Node.js](https://nodejs.org/)
-2. [Rust](https://www.rust-lang.org/)
-3. [FFmpeg](https://ffmpeg.org/download.html) (Ensure `ffmpeg.exe` and `ffprobe.exe` are in your system PATH, or placed in a location VideoSlim can detect)
+Built with **Rust**, **Tauri v2**, **React**, and **FFmpeg**
 
-### Development
+<br>
 
-1. Clone the repository
-2. Navigate to the `gui` folder:
-   ```bash
-   cd gui
-   ```
-3. Install dependencies:
-   ```bash
-   npm install
-   ```
-4. Run the development server:
-   ```bash
-   npm run tauri dev
-   ```
+<p>
 
-### Building for Production
+<a href="https://github.com/AlguevaraSec/VideoSlim/releases"><img src="https://img.shields.io/github/v/release/AlguevaraSec/VideoSlim?style=for-the-badge"/></a> <a href="https://github.com/AlguevaraSec/VideoSlim/stargazers"><img src="https://img.shields.io/github/stars/AlguevaraSec/VideoSlim?style=for-the-badge"/></a> <a href="https://github.com/AlguevaraSec/VideoSlim/network/members"><img src="https://img.shields.io/github/forks/AlguevaraSec/VideoSlim?style=for-the-badge"/></a> <a href="LICENSE"><img src="https://img.shields.io/github/license/AlguevaraSec/VideoSlim?style=for-the-badge"/></a>
 
-To build the executable file for your OS, run:
+</p>
+
+<p>
+
+<img src="https://img.shields.io/badge/Rust-000000?style=flat-square"/>
+<img src="https://img.shields.io/badge/Tauri-v2-24C8DB?style=flat-square"/>
+<img src="https://img.shields.io/badge/React-61DAFB?style=flat-square"/>
+<img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square"/>
+<img src="https://img.shields.io/badge/FFmpeg-Powered-success?style=flat-square"/>
+<img src="https://img.shields.io/badge/GPU-NVENC%20%7C%20AMF%20%7C%20QSV-blue?style=flat-square"/>
+
+</p>
+
+### Fast. Native. Private.
+
+*A modern desktop application for high-performance video processing without the complexity of FFmpeg.*
+
+</div>
+
+---
+
+# ✨ Why VideoSlim?
+
+VideoSlim is an open-source desktop application designed for creators, developers, educators, and professionals who need to process videos quickly without sacrificing quality.
+
+Instead of remembering complex FFmpeg commands, VideoSlim provides a beautiful native interface while keeping the full power of FFmpeg under the hood.
+
+Everything happens locally.
+
+No uploads.
+
+No subscriptions.
+
+No cloud processing.
+
+Your videos never leave your computer.
+
+---
+
+# 📸 Application Preview
+
+<div align="center">
+
+## Dashboard
+
+<img src="https://i.ibb.co/zhDfBfLV/Screenshot-2026-07-06-034006.png" width="95%"/>
+
+<br><br>
+
+## Watermark Studio
+
+<img src="https://i.ibb.co/XfC9ZwtZ/Screenshot-2026-07-06-034015.png" width="95%"/>
+
+<br><br>
+
+## Silent Cutter
+
+<img src="https://i.ibb.co/S4TxQBcs/Screenshot-2026-07-06-034024.png" width="95%"/>
+
+<br><br>
+
+## Pipeline Studio
+
+<img src="https://i.ibb.co/LDvzsz3b/Screenshot-2026-07-06-034042.png" width="95%"/>
+
+<br><br>
+
+## Settings
+
+<img src="https://i.ibb.co/fdDh14ZH/Screenshot-2026-07-06-034101.png" width="95%"/>
+
+</div>
+
+---
+
+# 🚀 Features
+
+| Feature                 | Status |
+| ----------------------- | :----: |
+| Smart Video Compression |    ✅   |
+| Batch Processing        |    ✅   |
+| Pipeline Studio         |    ✅   |
+| Image Watermarks        |    ✅   |
+| Text Watermarks         |    ✅   |
+| Silent Cutter           |    ✅   |
+| Audio Removal           |    ✅   |
+| GIF Creator             |    ✅   |
+| Intro & Outro Support   |    ✅   |
+| H.264 Encoding          |    ✅   |
+| H.265 / HEVC            |    ✅   |
+| AV1 Encoding            |    ✅   |
+| NVIDIA NVENC            |    ✅   |
+| AMD AMF                 |    ✅   |
+| Intel QuickSync         |    ✅   |
+| Compression Analytics   |    ✅   |
+| Queue Manager           |    ✅   |
+| Fully Offline           |    ✅   |
+
+---
+
+# ⚙️ Pipeline Studio
+
+Chain multiple operations into a single workflow.
+
+```text
+Videos
+   │
+   ▼
+Watermark
+   │
+   ▼
+Silent Cutter
+   │
+   ▼
+Audio Removal
+   │
+   ▼
+Compression
+   │
+   ▼
+GIF / Export
+```
+
+One click.
+
+No temporary files.
+
+No manual workflow.
+
+---
+
+# 🎬 Smart Compression
+
+Choose the compression level that matches your needs.
+
+* Maximum Quality
+* Balanced
+* Smallest File
+* Social Media Presets
+* Custom Bitrate
+* Custom CRF
+* Resolution Scaling
+* FPS Control
+
+---
+
+# 🛡 Watermark Engine
+
+Protect your content with batch watermarking.
+
+* Image Overlay
+* Text Overlay
+* Live Preview
+* Position Control
+* Scaling
+* Opacity
+* Batch Processing
+
+---
+
+# ✂️ Silent Cutter
+
+Automatically remove silent sections from videos.
+
+Perfect for:
+
+* Podcasts
+* Lectures
+* Gaming Videos
+* Tutorials
+* Screen Recordings
+
+---
+
+# ⚡ GPU Acceleration
+
+Take advantage of your hardware.
+
+| Encoder                 | Supported |
+| ----------------------- | :-------: |
+| NVIDIA NVENC            |     ✅     |
+| AMD AMF                 |     ✅     |
+| Intel QuickSync         |     ✅     |
+| Apple VideoToolbox      |     ✅     |
+| Multi-thread Processing |     ✅     |
+
+---
+
+# 🏗️ Architecture
+
+```text
+React + TypeScript
+        │
+        ▼
+     Tauri IPC
+        │
+        ▼
+      Rust Core
+        │
+        ▼
+ FFmpeg Processing Engine
+```
+
+---
+
+# 💻 Tech Stack
+
+| Technology | Purpose           |
+| ---------- | ----------------- |
+| Rust       | Native Backend    |
+| Tauri v2   | Desktop Framework |
+| React      | User Interface    |
+| TypeScript | Frontend Logic    |
+| FFmpeg     | Video Processing  |
+| Vite       | Build System      |
+
+---
+
+# 📦 Installation
+
+Download the latest release.
+
+```text
+VideoSlim-Setup.exe
+```
+
+Run the installer.
+
+Launch the application.
+
+Start processing videos.
+
+No additional dependencies required.
+
+---
+
+# 🚀 Development
+
+Clone the repository
+
+```bash
+git clone https://github.com/AlguevaraSec/VideoSlim.git
+```
+
+Enter the project
+
+```bash
+cd VideoSlim/gui
+```
+
+Install dependencies
+
+```bash
+npm install
+```
+
+Run development mode
+
+```bash
+npm run tauri dev
+```
+
+Create a production build
 
 ```bash
 npm run tauri build
 ```
 
-The compiled installer and executable `.exe` will be located inside `gui/src-tauri/target/release/bundle/`. 
-You can take this installer and distribute it anywhere!
+---
 
-## 📦 How to Publish a Release on GitHub
+# 🛣️ Roadmap
 
-To create a new release on your GitHub repository:
-1. Run `npm run tauri build` to generate the `.exe` installer.
-2. Go to your repository on GitHub and click on **Releases** on the right sidebar.
-3. Click **Draft a new release**.
-4. Click **Choose a tag**, type `v1.0.0` (or whatever your version is), and click **Create new tag**.
-5. Give your release a title (e.g., `VideoSlim v1.0.0 Initial Release`).
-6. In the description, copy and paste the features listed above or write your own release notes!
-7. **Crucial Step:** Drag and drop the `.msi` or `.exe` file (from `gui/src-tauri/target/release/bundle/`) into the **Attach binaries by dropping them here** box.
-8. Click **Publish release**!
+### Completed
 
-Your users can now download the `.exe` directly from your GitHub page and install VideoSlim.
+* Smart Compression
+* Watermark Studio
+* Silent Cutter
+* Audio Removal
+* GIF Creator
+* GPU Encoding
+* Queue Management
+* Pipeline Studio
+* Analytics Dashboard
+* Native Desktop Application
 
-## 📜 License
+### Planned
 
-MIT License.
+* AI Compression Suggestions
+* Folder Watcher
+* Subtitle Burn-in
+* Batch Presets
+* Scene Detection
+* Plugin System
+* Automatic Updates
+
+---
+
+# 🤝 Contributing
+
+Contributions, ideas, pull requests, and feature requests are always welcome.
+
+If you'd like to improve VideoSlim, feel free to open an issue or submit a pull request.
+
+---
+
+# 📄 License
+
+Released under the **MIT License**.
+
+See **LICENSE** for more information.
+
+---
+
+<div align="center">
+
+## ⭐ Support the Project
+
+If VideoSlim saves you time, consider giving the repository a ⭐.
+
+It helps the project reach more developers and motivates future development.
+
+<br>
+
+**Made with ❤️ by 0xAlguevara**
+
+**Rust • Tauri • React • FFmpeg**
+
+</div>
