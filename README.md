@@ -1,256 +1,68 @@
-# 🎬 Guevara Bulk Video Compressor
+# VideoSlim 🎬✨
 
-<div align="center">
+VideoSlim is a powerful, lightning-fast, and beautiful desktop application for bulk video compression, watermark application, silent scene cutting, and GIF creation. Powered by a robust Rust backend (Tauri + FFmpeg) and a gorgeous React frontend, VideoSlim ensures that all your video processing needs are met perfectly without ever leaving your desktop.
 
-[![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=for-the-badge\&logo=python\&logoColor=white)](https://www.python.org/)
-[![CustomTkinter](https://img.shields.io/badge/GUI-CustomTkinter-2FA572?style=for-the-badge)](https://github.com/TomSchimansky/CustomTkinter)
-[![FFmpeg](https://img.shields.io/badge/Powered_by-FFmpeg-green?style=for-the-badge)](https://ffmpeg.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+## ✨ Features
 
-### 🚀 Modern Batch Video Compression Made Simple
+- **⚡ Blazing Fast Compression:** Leverage FFmpeg in a native Rust backend for maximum encoding speed.
+- **🛠️ Pipeline Studio:** Chain operations! Automatically slice silences, watermark your video, and compress it—all in a single click without leaving messy intermediate files behind.
+- **✂️ Silent Cutter:** Automatically detect and remove silent parts from your videos, perfect for editing lectures, gaming clips, or podcasts.
+- **🖼️ Watermark Engine:** Batch apply text or image watermarks to protect your content. Choose the exact position and size.
+- **🔇 Audio Remover:** Strip audio tracks from videos in bulk instantly.
+- **🎞️ GIF Creator:** Convert small video snippets into high-quality GIFs in seconds.
+- **🎛️ Advanced Control:** Fine-tune the framerate, resolution, codec (H.264, H.265, AV1), and hardware encoding (GPU support) to get the perfect result.
+- **🌙 Gorgeous UI:** A stunning, dark-mode native interface that makes video processing an absolute joy.
 
-*A sleek, lightning-fast desktop application for compressing multiple videos with a beautiful interface powered by FFmpeg.*
+## 🚀 Getting Started
 
-<img src="https://i.ibb.co/KpHdC8cG/a3.png" width="100%" alt="Guevara Bulk Video Compressor"/>
+### Prerequisites
 
-</div>
+To run or build VideoSlim from source, you will need:
+1. [Node.js](https://nodejs.org/)
+2. [Rust](https://www.rust-lang.org/)
+3. [FFmpeg](https://ffmpeg.org/download.html) (Ensure `ffmpeg.exe` and `ffprobe.exe` are in your system PATH, or placed in a location VideoSlim can detect)
 
----
+### Development
 
-# ✨ Features
+1. Clone the repository
+2. Navigate to the `gui` folder:
+   ```bash
+   cd gui
+   ```
+3. Install dependencies:
+   ```bash
+   npm install
+   ```
+4. Run the development server:
+   ```bash
+   npm run tauri dev
+   ```
 
-## 📦 Batch Compression
+### Building for Production
 
-* Compress multiple videos in one operation
-* Queue management with live status updates
-* Sequential processing for maximum stability
-* Automatic output filename generation
-
----
-
-## 🎬 Video Compression
-
-* 🎥 H.265 (HEVC) support
-* 🎥 H.264 (AVC) support
-* 📉 Adjustable CRF quality slider
-* ⚡ Multiple encoding presets
-* 📺 Resolution scaling
-* 🎞 FPS conversion
-* 🔊 AAC audio encoding
-
----
-
-## 🎨 Modern User Interface
-
-* Beautiful CustomTkinter design
-* Dark & Light mode support
-* Easy-to-use controls
-* Live compression progress
-* Compression summary dialog
-* Output folder shortcut
-
----
-
-## ⚙ Smart Features
-
-* Automatic FFmpeg detection
-* Automatic static-ffmpeg installation
-* Human-readable file sizes
-* Storage savings statistics
-* Compression percentage calculation
-* Output filename prefix customization
-
----
-
-# 📸 Screenshot
-
-<div align="center">
-
-<img src="https://i.ibb.co/WWGdmKSk/Screenshot-2026-06-28-035726.png" width="100%">
-
-</div>
-
----
-
-# 🚀 Installation
-
-## Clone the repository
+To build the executable file for your OS, run:
 
 ```bash
-git clone https://github.com/AlguevaraSec/bulk-video-compressor-gui.git
-
-cd bulk-video-compressor-gui
+npm run tauri build
 ```
 
-## Install dependencies
+The compiled installer and executable `.exe` will be located inside `gui/src-tauri/target/release/bundle/`. 
+You can take this installer and distribute it anywhere!
 
-```bash
-pip install -r requirements.txt
-```
+## 📦 How to Publish a Release on GitHub
 
-## Launch the application
+To create a new release on your GitHub repository:
+1. Run `npm run tauri build` to generate the `.exe` installer.
+2. Go to your repository on GitHub and click on **Releases** on the right sidebar.
+3. Click **Draft a new release**.
+4. Click **Choose a tag**, type `v1.0.0` (or whatever your version is), and click **Create new tag**.
+5. Give your release a title (e.g., `VideoSlim v1.0.0 Initial Release`).
+6. In the description, copy and paste the features listed above or write your own release notes!
+7. **Crucial Step:** Drag and drop the `.msi` or `.exe` file (from `gui/src-tauri/target/release/bundle/`) into the **Attach binaries by dropping them here** box.
+8. Click **Publish release**!
 
-```bash
-python main.py
-```
+Your users can now download the `.exe` directly from your GitHub page and install VideoSlim.
 
----
+## 📜 License
 
-# 📂 Supported Formats
-
-## Input
-
-* MP4
-* MKV
-* MOV
-* AVI
-
-## Output
-
-* MP4
-
----
-
-# 💻 Usage
-
-## 1️⃣ Add Videos
-
-Click **Add Videos** and select one or more files to create a compression queue.
-
----
-
-## 2️⃣ Choose Output Folder
-
-The application automatically uses the original video's directory.
-
-You can also choose another destination folder and customize the filename prefix.
-
-Example:
-
-```
-compressed_video.mp4
-compressed_movie.mp4
-compressed_clip.mp4
-```
-
----
-
-## 3️⃣ Configure Compression
-
-Select:
-
-* Resolution
-* Frame Rate
-* Codec
-* Encoding Speed
-* Compression Level (CRF)
-
-Recommended settings:
-
-| Setting    | Recommendation |
-| ---------- | -------------- |
-| Codec      | HEVC (libx265) |
-| CRF        | 28             |
-| Preset     | veryfast       |
-| Resolution | Original       |
-
----
-
-## 4️⃣ Start Compression
-
-Click **Start Bulk Compression**.
-
-The application automatically:
-
-* Processes every video
-* Updates the queue
-* Shows progress
-* Displays storage savings when finished
-
----
-
-# 📊 Compression Summary
-
-After completion you'll see:
-
-* ✅ Files Processed
-* 💾 Original Size
-* 📦 Compressed Size
-* 📉 Space Saved
-* 📊 Compression Percentage
-
----
-
-# ⚡ Automatic FFmpeg Installation
-
-If FFmpeg is not installed, the application automatically detects the missing dependency and offers to install **static-ffmpeg**.
-
-No manual setup is required.
-
----
-
-# 🛠 Built With
-
-* Python
-* CustomTkinter
-* FFmpeg
-* FFprobe
-* static-ffmpeg
-* threading
-* subprocess
-* JSON
-
----
-
-# 🎯 Why Guevara Bulk Video Compressor?
-
-Unlike many outdated FFmpeg frontends, this project focuses on simplicity and productivity.
-
-* 🚀 Modern interface
-* ⚡ Fast workflow
-* 🎬 Batch processing
-* 📦 High compression ratio
-* 💾 Significant storage savings
-* 🖥 Native desktop experience
-* 🔧 Automatic dependency installation
-* 🔧 Bulk videos support
----
-
-# 📈 Roadmap
-
-* ✅ Batch compression
-* ✅ Queue management
-* ✅ HEVC support
-* ✅ Compression statistics
-* ✅ Automatic FFmpeg installation
-* ✅ Resolution presets
-* ✅ FPS presets
-* ✅ Drag & Drop support
-
----
-
-# 🤝 Contributing
-
-Contributions, bug reports, feature requests, and pull requests are always welcome.
-
-If you find this project useful, consider giving it a ⭐ on GitHub.
-
----
-
-# 📄 License
-
-This project is licensed under the **MIT License**.
-
-See the **LICENSE** file for more information.
-
----
-
-<div align="center">
-
-## 🚀 Made by AlguevaraSec
-
-**Modern • Fast • Lightweight**
-
-⭐ If you like this project, don't forget to star the repository.
-
-</div>
+MIT License.
