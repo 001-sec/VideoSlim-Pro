@@ -8,6 +8,7 @@ import {
 import { invoke, convertFileSrc } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { open, message } from '@tauri-apps/plugin-dialog';
+import { ExtractAudioTool, TrimTool, SocialExportTool, ThumbnailTool } from './ProTools';
 import './App.css';
 
 function formatBytes(bytes: number, decimals = 2) {
@@ -778,6 +779,10 @@ function App() {
       case 'silent-cutter': return <SilentCutterTool />;
       case 'remove-audio': return <RemoveAudioTool />;
       case 'gif-creator': return <GifCreatorTool />;
+      case 'extract-audio': return <ExtractAudioTool />;
+      case 'trim': return <TrimTool />;
+      case 'social': return <SocialExportTool />;
+      case 'thumbnail': return <ThumbnailTool />;
       case 'history': {
         const totalSavedBytes = history.reduce((acc, item) => {
           if (item.origBytes && item.newBytes && item.origBytes > item.newBytes) {
@@ -948,7 +953,8 @@ function App() {
 
       <div className="sidebar">
         <div className="sidebar-header">
-          <div className="sidebar-logo">VideoSlim UI</div>
+          <div className="sidebar-logo">VideoSlim Pro</div>
+          <div style={{ fontSize: 10, opacity: 0.6, marginTop: 2 }}>Based on VideoSlim by GūevaraSec</div>
         </div>
         
         <div className="sidebar-nav">
@@ -972,6 +978,22 @@ function App() {
             <PlaySquare size={18} />
             GIF Creator
           </button>
+          <button className={`nav-item ${activeTab === 'extract-audio' ? 'active' : ''}`} onClick={() => setActiveTab('extract-audio')}>
+            <Video size={18} />
+            Extract Audio
+          </button>
+          <button className={`nav-item ${activeTab === 'trim' ? 'active' : ''}`} onClick={() => setActiveTab('trim')}>
+            <Scissors size={18} />
+            Trim Video
+          </button>
+          <button className={`nav-item ${activeTab === 'social' ? 'active' : ''}`} onClick={() => setActiveTab('social')}>
+            <Zap size={18} />
+            Social Presets
+          </button>
+          <button className={`nav-item ${activeTab === 'thumbnail' ? 'active' : ''}`} onClick={() => setActiveTab('thumbnail')}>
+            <ImageIcon size={18} />
+            Thumbnail Grabber
+          </button>
           <button className={`nav-item ${activeTab === 'history' ? 'active' : ''}`} onClick={() => setActiveTab('history')}>
             <Activity size={18} />
             History & Logs
@@ -988,7 +1010,7 @@ function App() {
       <div className="main-area">
         <div className="topbar">
           {activeTab === 'queue' ? 'Queue & Compression' : 
-           activeTab === 'watermark' ? 'Watermark Engine' : activeTab === 'silent-cutter' ? 'Silent Cutter' : activeTab === 'remove-audio' ? 'Remove Audio' : activeTab === 'gif-creator' ? 'GIF Creator' :
+           activeTab === 'watermark' ? 'Watermark Engine' : activeTab === 'silent-cutter' ? 'Silent Cutter' : activeTab === 'remove-audio' ? 'Remove Audio' : activeTab === 'gif-creator' ? 'GIF Creator' : activeTab === 'extract-audio' ? 'Extract Audio' : activeTab === 'trim' ? 'Trim Video' : activeTab === 'social' ? 'Social Presets' : activeTab === 'thumbnail' ? 'Thumbnail Grabber' :
            activeTab === 'history' ? 'History & Analytics' : 'Preferences'}
         </div>
         

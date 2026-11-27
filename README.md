@@ -1,3 +1,17 @@
+# VideoSlim Pro
+
+> **A fork of [AlguevaraSec/VideoSlim](https://github.com/AlguevaraSec/VideoSlim)** by GūevaraSec (MIT). All original work and credit belong to the original author. This fork adds the tools below.
+
+## New in Pro
+- **Social Presets**: one-click export for WhatsApp, Telegram, Instagram Reels and YouTube
+- **Trim Video**: cut by start and end time
+- **Extract Audio**: save the audio track as MP3
+- **Thumbnail Grabber**: save any frame as PNG
+
+Windows installer: see [Releases](https://github.com/001-sec/VideoSlim-Pro/releases). Website: https://001-sec.github.io/VideoSlim-Pro/
+
+---
+
 # 🎬 VideoSlim
 
 <div align="center">

@@ -612,12 +612,113 @@ async fn silent_cutter(app: tauri::AppHandle, file: String, noise: String, durat
     }
 }
 
+fn run_ffmpeg(args: Vec<String>) -> Result<(), String> {
+    let ffmpeg_cmd = get_ffmpeg_path();
+    let status = Command::new(&ffmpeg_cmd)
+        .args(&args)
+        .creation_flags(CREATE_NO_WINDOW)
+        .status()
+        .map_err(|e| format!("Failed to spawn ffmpeg: {}", e))?;
+    if status.success() {
+        Ok(())
+    } else {
+        Err("FFmpeg processing failed".into())
+    }
+}
+
+fn sibling_output(file: &str, suffix: &str, ext: &str) -> Result<std::path::PathBuf, String> {
+    let path = std::path::Path::new(file);
+    if !path.exists() {
+        return Err("File does not exist".into());
+    }
+    let stem = path.file_stem().unwrap_or_default().to_string_lossy();
+    let parent = path.parent().unwrap_or(std::path::Path::new(""));
+    Ok(parent.join(format!("{}{}.{}", stem, suffix, ext)))
+}
+
+// Pro: extract the audio track as MP3.
+#[tauri::command]
+async fn extract_audio(file: String) -> Result<String, String> {
+    let out_path = sibling_output(&file, "_audio", "mp3")?;
+    run_ffmpeg(vec![
+        "-y".into(), "-i".into(), file,
+        "-vn".into(), "-c:a".into(), "libmp3lame".into(), "-q:a".into(), "2".into(),
+        out_path.to_string_lossy().to_string(),
+    ])?;
+    Ok(out_path.to_string_lossy().to_string())
+}
+
+// Pro: trim a clip. `start` and `end` accept seconds or HH:MM:SS. Empty `end` keeps the rest.
+#[tauri::command]
+async fn trim_video(file: String, start: String, end: String) -> Result<String, String> {
+    let path = std::path::Path::new(&file);
+    let ext = path.extension().unwrap_or_default().to_string_lossy().to_string();
+    let out_path = sibling_output(&file, "_trim", &ext)?;
+    let valid = |t: &str| t.chars().all(|c| c.is_ascii_digit() || c == ':' || c == '.');
+    if !valid(&start) || !valid(&end) {
+        return Err("Invalid time. Use seconds or HH:MM:SS".into());
+    }
+    let mut args: Vec<String> = vec!["-y".into()];
+    if !start.trim().is_empty() {
+        args.push("-ss".into());
+        args.push(start.trim().to_string());
+    }
+    args.push("-i".into());
+    args.push(file);
+    if !end.trim().is_empty() {
+        args.push("-to".into());
+        args.push(end.trim().to_string());
+    }
+    // Re-encode so cuts are frame accurate.
+    args.extend(vec!["-c:v".into(), "libx264".into(), "-preset".into(), "veryfast".into(), "-crf".into(), "20".into(), "-c:a".into(), "aac".into()]);
+    args.push(out_path.to_string_lossy().to_string());
+    run_ffmpeg(args)?;
+    Ok(out_path.to_string_lossy().to_string())
+}
+
+// Pro: export for a social platform. Presets: whatsapp, telegram, instagram-reel, youtube-1080.
+#[tauri::command]
+async fn social_export(file: String, preset: String) -> Result<String, String> {
+    let (suffix, vf, crf): (&str, &str, &str) = match preset.as_str() {
+        "whatsapp" => ("_whatsapp", "scale='min(854,iw)':-2", "30"),
+        "telegram" => ("_telegram", "scale='min(1280,iw)':-2", "26"),
+        "instagram-reel" => ("_reel", "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2", "23"),
+        "youtube-1080" => ("_youtube", "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2", "20"),
+        _ => return Err("Unknown preset".into()),
+    };
+    let out_path = sibling_output(&file, suffix, "mp4")?;
+    run_ffmpeg(vec![
+        "-y".into(), "-i".into(), file,
+        "-vf".into(), vf.into(),
+        "-c:v".into(), "libx264".into(), "-preset".into(), "medium".into(), "-crf".into(), crf.into(),
+        "-c:a".into(), "aac".into(), "-b:a".into(), "128k".into(),
+        "-movflags".into(), "+faststart".into(),
+        out_path.to_string_lossy().to_string(),
+    ])?;
+    Ok(out_path.to_string_lossy().to_string())
+}
+
+// Pro: save one frame as a PNG thumbnail at `time` (seconds or HH:MM:SS).
+#[tauri::command]
+async fn extract_thumbnail(file: String, time: String) -> Result<String, String> {
+    let out_path = sibling_output(&file, "_thumb", "png")?;
+    if !time.chars().all(|c| c.is_ascii_digit() || c == ':' || c == '.') || time.trim().is_empty() {
+        return Err("Invalid time. Use seconds or HH:MM:SS".into());
+    }
+    run_ffmpeg(vec![
+        "-y".into(), "-ss".into(), time.trim().to_string(), "-i".into(), file,
+        "-frames:v".into(), "1".into(),
+        out_path.to_string_lossy().to_string(),
+    ])?;
+    Ok(out_path.to_string_lossy().to_string())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
   tauri::Builder::default()
     .plugin(tauri_plugin_shell::init())
     .plugin(tauri_plugin_dialog::init())
-    .invoke_handler(tauri::generate_handler![compress_single_file, read_folder, get_file_info, check_output_exists, apply_watermark, remove_audio, create_gif, silent_cutter, cleanup_files, rename_file])
+    .invoke_handler(tauri::generate_handler![compress_single_file, read_folder, get_file_info, check_output_exists, apply_watermark, remove_audio, create_gif, silent_cutter, cleanup_files, rename_file, extract_audio, trim_video, social_export, extract_thumbnail])
     .setup(|_app| {
       Ok(())
     })
