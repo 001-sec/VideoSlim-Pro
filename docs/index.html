@@ -3,52 +3,237 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VideoSlim Pro - Compress, trim and export videos locally</title>
-<meta name="description" content="VideoSlim Pro is a free desktop video tool for Windows. Compress, watermark, trim, cut silence and export for WhatsApp, Telegram, Instagram and YouTube. Everything runs on your computer.">
+<title>VideoSlim Pro | Compress, trim and export video on your PC</title>
+<meta name="description" content="VideoSlim Pro is a free, private video toolkit for Windows. Compress with GPU acceleration, trim, cut silence, add watermarks and export for WhatsApp, Telegram, Instagram and YouTube. Nothing leaves your computer.">
 <meta property="og:title" content="VideoSlim Pro">
 <meta property="og:description" content="Free, private video compressor and toolkit for Windows.">
+<meta property="og:image" content="https://001-sec.github.io/VideoSlim-Pro/assets/logo.png">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#070b14;--card:#0e1626;--line:#1b2a45;--text:#e8eefc;--mute:#93a3c4;--blue:#3b82f6}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif}
-a{color:var(--blue)}.wrap{max-width:980px;margin:0 auto;padding:0 20px}
-header{padding:72px 0 40px;text-align:center}
-h1{font-size:clamp(34px,6vw,56px);margin:0 0 12px;letter-spacing:-.02em}
-.lead{color:var(--mute);font-size:19px;max-width:640px;margin:0 auto 28px}
-.btn{display:inline-block;background:var(--blue);color:#fff;padding:14px 26px;border-radius:10px;text-decoration:none;font-weight:600;margin:4px}
-.btn.alt{background:transparent;border:1px solid var(--line);color:var(--text)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;padding:24px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--mute)}
-.tag{display:inline-block;font-size:12px;color:#9ec1ff;border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin-bottom:8px}
-h2{margin:48px 0 8px;font-size:28px}
-footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0;color:var(--mute);font-size:14px;text-align:center}
-.shot{width:100%;border-radius:14px;border:1px solid var(--line);margin:24px 0;display:none}
+:root{
+  --bg:#060912;--bg2:#0a1020;--panel:#0d1526;--panel2:#111b30;--line:rgba(148,176,255,.12);--line2:rgba(148,176,255,.2);
+  --text:#eef3ff;--mute:#8fa0c2;--dim:#5d6e90;--blue:#4f8cff;--cyan:#22d3ee;--grad:linear-gradient(135deg,#4f8cff 0%,#22d3ee 100%);
+  --r:16px;--ff:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.65 var(--ff);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(6,9,18,.72);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.brand img{width:34px;height:34px;border-radius:9px}
+.links{display:flex;align-items:center;gap:30px;color:var(--mute);font-size:15px;font-weight:500}
+.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;padding:12px 22px;border-radius:12px;border:1px solid var(--line2);transition:.2s;cursor:pointer}
+.btn.primary{background:var(--grad);color:#04101f;border:0;box-shadow:0 8px 30px -8px rgba(79,140,255,.6)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px -8px rgba(79,140,255,.75)}
+.btn.ghost{background:rgba(255,255,255,.03)}.btn.ghost:hover{background:rgba(255,255,255,.07)}
+.btn.lg{padding:16px 30px;font-size:16px;border-radius:14px}
+/* hero */
+.hero{position:relative;padding:96px 0 40px;text-align:center}
+.hero:before{content:"";position:absolute;inset:-200px 0 auto 0;height:900px;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(79,140,255,.28),transparent 70%),radial-gradient(ellipse 30% 30% at 80% 20%,rgba(34,211,238,.14),transparent 70%);pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border:1px solid var(--line2);border-radius:99px;font-size:13.5px;color:#b7c8ee;background:rgba(79,140,255,.08);margin-bottom:28px;position:relative}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+h1{font-size:clamp(40px,7vw,78px);line-height:1.04;letter-spacing:-.035em;font-weight:800;position:relative;max-width:900px;margin:0 auto}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{position:relative;color:var(--mute);font-size:clamp(17px,2.2vw,21px);max-width:660px;margin:24px auto 36px}
+.cta{position:relative;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.meta{position:relative;margin-top:22px;color:var(--dim);font-size:14px}
+/* app mock */
+.stage{position:relative;margin:64px auto 0;max-width:1040px;padding:0 24px}
+.stage:before{content:"";position:absolute;left:10%;right:10%;top:20%;bottom:-6%;background:radial-gradient(ellipse at center,rgba(79,140,255,.35),transparent 65%);filter:blur(40px)}
+.win{position:relative;background:var(--panel);border:1px solid var(--line2);border-radius:18px;overflow:hidden;box-shadow:0 50px 120px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.02) inset;text-align:left}
+.bar{display:flex;align-items:center;gap:8px;padding:13px 16px;background:#0a1222;border-bottom:1px solid var(--line)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#26324d}.bar span{margin:0 auto;font-size:12.5px;color:var(--dim);transform:translateX(-24px)}
+.app{display:grid;grid-template-columns:210px 1fr;min-height:420px}
+.side{background:#0a1222;border-right:1px solid var(--line);padding:18px 12px;font-size:13.5px;color:var(--mute)}
+.side b{display:flex;align-items:center;gap:9px;color:var(--text);font-size:14px;padding:4px 8px 16px}
+.side b img{width:22px;height:22px;border-radius:6px}
+.side div{padding:9px 12px;border-radius:9px;margin-bottom:3px}
+.side div.on{background:rgba(79,140,255,.16);color:#cfe0ff}
+.side div.new:after{content:"NEW";margin-left:8px;font-size:9.5px;font-weight:700;color:#04101f;background:var(--grad);padding:2px 6px;border-radius:5px}
+.main{padding:26px}
+.main h4{font-size:20px;margin-bottom:4px}.main p{color:var(--mute);font-size:13.5px;margin-bottom:20px}
+.drop{border:1.5px dashed var(--line2);border-radius:14px;padding:22px;text-align:center;color:var(--mute);font-size:14px;background:rgba(79,140,255,.04);margin-bottom:16px}
+.row{display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:center;padding:13px 16px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--panel2);font-size:13.5px}
+.row small{color:var(--dim);display:block;font-size:12px}
+.prog{grid-column:1/-1;height:6px;border-radius:9px;background:#18233d;overflow:hidden}.prog u{display:block;height:100%;background:var(--grad);border-radius:9px}
+.save{color:#5eead4;font-weight:600;font-family:'JetBrains Mono',monospace;font-size:13px}
+/* sections */
+section{padding:110px 0}
+.eyebrow{color:var(--blue);font-weight:600;font-size:13.5px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+h2{font-size:clamp(30px,4.4vw,48px);letter-spacing:-.028em;line-height:1.1;font-weight:800;margin-bottom:16px}
+.sub{color:var(--mute);font-size:18px;max-width:600px}
+.center{text-align:center}.center .sub{margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);background:var(--panel);margin-top:20px}
+.stats div{padding:28px 24px;text-align:center;border-right:1px solid var(--line)}.stats div:last-child{border:0}
+.stats b{display:block;font-size:34px;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{color:var(--mute);font-size:14px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:90px}
+.feat.rev .txt{order:2}
+.feat h3{font-size:30px;letter-spacing:-.02em;line-height:1.2;margin-bottom:14px}
+.feat p{color:var(--mute);font-size:17px;margin-bottom:20px}
+.feat ul{list-style:none}.feat li{padding:7px 0 7px 30px;position:relative;color:#c4d2f0;font-size:15.5px}
+.feat li:before{content:"";position:absolute;left:0;top:14px;width:16px;height:16px;border-radius:50%;background:rgba(34,211,238,.14);box-shadow:inset 0 0 0 1.5px var(--cyan)}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:#04101f;background:var(--grad);padding:4px 10px;border-radius:7px;margin-bottom:16px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:26px;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 0,rgba(79,140,255,.12),transparent);pointer-events:none}
+.lab{font-size:12.5px;color:var(--dim);margin:14px 0 6px}
+.field{background:#0a1222;border:1px solid var(--line2);border-radius:10px;padding:11px 14px;font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#cfe0ff}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{border:1px solid var(--line2);border-radius:12px;padding:14px;font-size:14px;background:#0a1222}
+.chip small{display:block;color:var(--dim);font-size:12px}
+.chip.on{border-color:var(--blue);background:rgba(79,140,255,.12);box-shadow:0 0 0 3px rgba(79,140,255,.12)}
+.tl{height:54px;border-radius:10px;background:repeating-linear-gradient(90deg,#17233d 0 3px,#0f192e 3px 9px);position:relative;margin:6px 0}
+.tl:before{content:"";position:absolute;left:18%;right:34%;top:-3px;bottom:-3px;border:2px solid var(--blue);border-radius:8px;background:rgba(79,140,255,.18)}
+.wave{display:flex;align-items:center;gap:3px;height:70px;margin:8px 0}
+.wave i{flex:1;border-radius:3px;background:var(--grad);min-width:2px}
+.frame{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#16305f,#0a1428 60%,#12304a);border:1px solid var(--line2);position:relative;display:grid;place-items:center}
+.frame:after{content:"";width:0;height:0;border-left:22px solid rgba(255,255,255,.85);border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.frame em{position:absolute;right:10px;bottom:8px;font-style:normal;font-family:'JetBrains Mono',monospace;font-size:12px;color:#cfe0ff;background:rgba(0,0,0,.5);padding:2px 8px;border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.mini{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;transition:.25s}
+.mini:hover{border-color:var(--line2);transform:translateY(-3px);background:var(--panel2)}
+.ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(79,140,255,.12);border:1px solid var(--line2);margin-bottom:18px}
+.ic svg{width:22px;height:22px;stroke:#8db4ff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mini h4{font-size:18px;margin-bottom:6px}.mini p{color:var(--mute);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;counter-increment:s}
+.step:before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--grad);color:#04101f;font-weight:800;margin-bottom:18px}
+.step h4{font-size:18px;margin-bottom:6px}.step p{color:var(--mute);font-size:15px}
+.faq{max-width:760px;margin:56px auto 0}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--blue);font-size:24px;line-height:1}
+details[open] summary:after{content:"\2212"}
+details p{color:var(--mute);margin-top:12px;font-size:16px}
+.final{margin:0 24px;border:1px solid var(--line2);border-radius:28px;padding:84px 24px;text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 80% at 50% 0,rgba(79,140,255,.28),transparent),var(--panel)}
+.final img{width:84px;height:84px;border-radius:22px;margin-bottom:26px;box-shadow:0 20px 60px -10px rgba(79,140,255,.6)}
+footer{padding:56px 0 44px;color:var(--dim);font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:30px}
+.foot a{color:var(--mute)}.foot a:hover{color:var(--text)}
+.credit{max-width:520px}
+@media(max-width:900px){
+ .links a:not(.btn){display:none}
+ .feat{grid-template-columns:1fr;gap:34px;margin-top:64px}.feat.rev .txt{order:0}
+ .grid,.steps{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .app{grid-template-columns:1fr}.side{display:none}
+ section{padding:72px 0}.hero{padding-top:64px}
+}
+@media(max-width:520px){.chips{grid-template-columns:1fr}.btn.lg{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-<h1>VideoSlim Pro</h1>
-<p class="lead">Compress, trim and export your videos on your own computer. No uploads, no accounts, no subscription.</p>
-<a class="btn" href="https://github.com/001-sec/VideoSlim-Pro/releases/latest">Download for Windows</a>
-<a class="btn alt" href="https://github.com/001-sec/VideoSlim-Pro">View on GitHub</a>
+<nav><div class="wrap nav">
+  <a class="brand" href="#"><img src="assets/logo.png" alt="">VideoSlim Pro</a>
+  <div class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="https://github.com/001-sec/VideoSlim-Pro">GitHub</a>
+  <a class="btn primary" href="https://github.com/001-sec/VideoSlim-Pro/releases/latest">Download</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="pill"><i></i>Version 1.1 is out: social presets, trim, MP3 and thumbnails</div>
+  <h1>Make videos <span>smaller</span>.<br>Keep them sharp.</h1>
+  <p class="lead">A fast, private video toolkit for Windows. Compress with GPU acceleration, cut silence, trim, watermark and export for any platform in one click. Everything runs on your PC.</p>
+  <div class="cta">
+    <a class="btn primary lg" href="https://github.com/001-sec/VideoSlim-Pro/releases/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Download for Windows</a>
+    <a class="btn ghost lg" href="https://github.com/001-sec/VideoSlim-Pro">View source</a>
+  </div>
+  <p class="meta">Free and open source (MIT) &nbsp;·&nbsp; No account &nbsp;·&nbsp; No uploads</p>
+</div>
+<div class="stage"><div class="win">
+  <div class="bar"><i></i><i></i><i></i><span>VideoSlim Pro</span></div>
+  <div class="app">
+    <div class="side"><b><img src="assets/logo.png" alt="">VideoSlim Pro</b>
+      <div class="on">Compression Queue</div><div>Watermark Engine</div><div>Silent Cutter</div><div>Remove Audio</div><div>GIF Creator</div><div class="new">Social Presets</div><div class="new">Trim Video</div><div class="new">Extract Audio</div></div>
+    <div class="main"><h4>Compression Queue</h4><p>Drop videos here. Smaller files, same look.</p>
+      <div class="drop">Drag and drop videos or a whole folder</div>
+      <div class="row"><div>holiday_clip.mp4<small>1.84 GB to 412 MB</small></div><div class="save">-78%</div><div class="prog"><u style="width:100%"></u></div></div>
+      <div class="row"><div>lecture_part2.mkv<small>920 MB to 188 MB</small></div><div class="save">-80%</div><div class="prog"><u style="width:100%"></u></div></div>
+      <div class="row"><div>product_demo.mov<small>Encoding with GPU...</small></div><div class="save">64%</div><div class="prog"><u style="width:64%"></u></div></div>
+    </div></div>
+</div></div></div>
 </header>
-<img class="shot" id="hero" src="assets/hero.png" alt="VideoSlim Pro screenshot" onload="this.style.display='block'">
-<h2>What you get</h2>
-<div class="grid">
-<div class="card"><h3>Smart compression</h3><p>Shrink videos with H.264 / H.265 and GPU acceleration while keeping the quality.</p></div>
-<div class="card"><h3>Watermark</h3><p>Add your channel name to a batch of videos.</p></div>
-<div class="card"><h3>Silent cutter</h3><p>Remove the quiet parts automatically.</p></div>
-<div class="card"><span class="tag">New in Pro</span><h3>Social presets</h3><p>One click export for WhatsApp, Telegram, Instagram Reels and YouTube.</p></div>
-<div class="card"><span class="tag">New in Pro</span><h3>Trim video</h3><p>Cut a clip by start and end time.</p></div>
-<div class="card"><span class="tag">New in Pro</span><h3>Extract audio</h3><p>Save the sound of any video as MP3.</p></div>
-<div class="card"><span class="tag">New in Pro</span><h3>Thumbnail grabber</h3><p>Save any frame as a PNG.</p></div>
-<div class="card"><h3>Private by design</h3><p>Everything runs locally with FFmpeg. Your videos never leave your computer.</p></div>
+
+<section id="features" style="padding-top:60px"><div class="wrap">
+  <div class="stats">
+    <div><b>100%</b><span>Local processing</span></div><div><b>0</b><span>Uploads or accounts</span></div><div><b>8</b><span>Built-in tools</span></div><div><b>MIT</b><span>Open source license</span></div>
+  </div>
+
+  <div class="feat" style="margin-top:110px">
+    <div class="txt"><span class="badge">NEW IN PRO</span><h3>Export for any platform in one click</h3><p>Stop guessing sizes and bitrates. Pick a preset and VideoSlim Pro scales, pads and encodes your video to fit.</p>
+      <ul><li>WhatsApp: small files that send fast</li><li>Telegram: crisp 720p</li><li>Instagram Reels: 1080 x 1920 with clean padding</li><li>YouTube: 1920 x 1080, high quality</li></ul></div>
+    <div class="card"><div class="lab" style="margin-top:0">Preset</div><div class="chips">
+      <div class="chip on">WhatsApp<small>480p, small file</small></div><div class="chip">Telegram<small>720p</small></div><div class="chip">Instagram Reel<small>1080 x 1920</small></div><div class="chip">YouTube<small>1920 x 1080</small></div></div></div>
+  </div>
+
+  <div class="feat rev">
+    <div class="txt"><span class="badge">NEW IN PRO</span><h3>Trim a clip to the exact frame</h3><p>Set a start and an end time and get just the part you need. Cuts are frame accurate, so nothing drifts.</p>
+      <ul><li>Seconds or HH:MM:SS</li><li>Leave the end empty to keep the rest</li><li>Saved next to your original</li></ul></div>
+    <div class="card"><div class="lab" style="margin-top:0">Timeline</div><div class="tl"></div>
+      <div class="chips"><div><div class="lab">Start</div><div class="field">00:00:12</div></div><div><div class="lab">End</div><div class="field">00:01:30</div></div></div></div>
+  </div>
+
+  <div class="feat">
+    <div class="txt"><span class="badge">NEW IN PRO</span><h3>Pull the audio out as MP3</h3><p>Turn a lecture, a call or a song clip into a clean MP3 in seconds. Batch many files at once.</p>
+      <ul><li>High quality VBR MP3</li><li>Works with MP4, MKV, MOV, AVI and WebM</li><li>Batch select</li></ul></div>
+    <div class="card"><div class="lab" style="margin-top:0">interview.mp4 to interview_audio.mp3</div><div class="wave" id="wave"></div></div>
+  </div>
+
+  <div class="feat rev">
+    <div class="txt"><span class="badge">NEW IN PRO</span><h3>Grab the perfect thumbnail</h3><p>Choose a time, get a PNG of that exact frame. Ready for covers, posts and previews.</p>
+      <ul><li>Full resolution PNG</li><li>Batch many videos at once</li><li>One click</li></ul></div>
+    <div class="card"><div class="frame"><em>00:00:07</em></div><div class="lab">Frame time</div><div class="field">7</div></div>
+  </div>
+
+  <div class="center" style="margin-top:120px"><div class="eyebrow">And everything from the original</div><h2>A complete toolkit, no FFmpeg commands</h2><p class="sub">VideoSlim Pro keeps every tool from the original VideoSlim.</p></div>
+  <div class="grid">
+    <div class="mini"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 14l8-10 8 10M6 20h12M12 4v12"/></svg></div><h4>Smart compression</h4><p>H.264 and H.265 with GPU acceleration and batch queues.</p></div>
+    <div class="mini"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 15l3-4 2 3 2-2 2 3"/></svg></div><h4>Watermark engine</h4><p>Stamp your channel name in any corner across a whole batch.</p></div>
+    <div class="mini"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5L20 18M8.5 15.5L20 6"/></svg></div><h4>Silent cutter</h4><p>Automatically remove the quiet parts from talks and tutorials.</p></div>
+    <div class="mini"><div class="ic"><svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4zM16 9l5 6M21 9l-5 6"/></svg></div><h4>Remove audio</h4><p>Strip every audio track without re-encoding the video.</p></div>
+    <div class="mini"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></div><h4>GIF creator</h4><p>Turn short clips into smooth, high quality GIFs.</p></div>
+    <div class="mini"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h4>Private by design</h4><p>Your videos never leave your computer. No cloud, no tracking.</p></div>
+  </div>
+</div></section>
+
+<section id="how" style="background:linear-gradient(180deg,transparent,rgba(79,140,255,.04),transparent)"><div class="wrap">
+  <div class="center"><div class="eyebrow">How it works</div><h2>From huge file to ready to share</h2><p class="sub">Three steps. No settings to learn.</p></div>
+  <div class="steps">
+    <div class="step"><h4>Add your videos</h4><p>Drag in files or a whole folder. MP4, MKV, MOV, AVI and WebM are supported.</p></div>
+    <div class="step"><h4>Pick a tool or preset</h4><p>Compress, trim, cut silence or choose WhatsApp, Telegram, Reels or YouTube.</p></div>
+    <div class="step"><h4>Share the result</h4><p>New files appear next to the originals. Your source videos are never changed.</p></div>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:40px"><div class="wrap">
+  <div class="center"><div class="eyebrow">FAQ</div><h2>Good to know</h2></div>
+  <div class="faq">
+    <details><summary>Is it really free?</summary><p>Yes. VideoSlim Pro is open source under the MIT license. No ads, no subscription, no watermark.</p></details>
+    <details><summary>Does it upload my videos?</summary><p>No. All processing runs on your own computer with FFmpeg. Nothing is sent anywhere.</p></details>
+    <details><summary>Which systems does it support?</summary><p>Windows 10 and 11 (64-bit). The installer includes FFmpeg, so there is nothing else to install.</p></details>
+    <details><summary>Where does VideoSlim Pro come from?</summary><p>It is a fork of the open source VideoSlim by GūevaraSec, with the new tools added on top. The original license and credit are kept in the repository.</p></details>
+  </div>
+</div></section>
+
+<div class="final">
+  <img src="assets/logo.png" alt="">
+  <h2>Smaller videos. Zero hassle.</h2>
+  <p class="sub" style="margin:0 auto 32px">Download VideoSlim Pro and try it on your next video.</p>
+  <a class="btn primary lg" href="https://github.com/001-sec/VideoSlim-Pro/releases/latest">Download for Windows</a>
 </div>
-<h2>Credit</h2>
-<p>VideoSlim Pro is a fork of <a href="https://github.com/AlguevaraSec/VideoSlim">VideoSlim</a> by GūevaraSec, released under the MIT license. The original project and its license are kept in this repository.</p>
-</div>
-<footer>VideoSlim Pro, based on VideoSlim by GūevaraSec. MIT License.</footer>
+
+<footer><div class="wrap"><div class="foot">
+  <div class="credit"><b style="color:var(--text)">VideoSlim Pro</b><br>A fork of <a href="https://github.com/AlguevaraSec/VideoSlim"><u>VideoSlim</u></a> by GūevaraSec. Released under the MIT License.</div>
+  <div style="display:flex;gap:24px"><a href="https://github.com/001-sec/VideoSlim-Pro">GitHub</a><a href="https://github.com/001-sec/VideoSlim-Pro/releases">Releases</a><a href="https://github.com/AlguevaraSec/VideoSlim">Original project</a></div>
+</div></div></footer>
+<script>
+const w=document.getElementById('wave');if(w){for(let i=0;i<64;i++){const h=18+Math.abs(Math.sin(i*.45)*Math.cos(i*.13))*80;const e=document.createElement('i');e.style.height=h+'%';w.appendChild(e)}}
+</script>
 </body>
 </html>
-<!-- deploy -->
